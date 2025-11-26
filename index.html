@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Integrated Assignments 1–4</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(135deg, #eef2ff, #f5f7ff);
+        overflow-x: hidden;
+        color: #222;
+    }
+
+    /* Floating background animation */
+    .floating-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 120%;
+        height: 120%;
+        background: radial-gradient(circle at 30% 30%, rgba(150,150,255,0.15), transparent 70%),
+                    radial-gradient(circle at 70% 70%, rgba(200,150,255,0.15), transparent 70%);
+        animation: floatBg 18s ease-in-out infinite alternate;
+        z-index: -2;
+    }
+    @keyframes floatBg {
+        from { transform: translate(0,0); }
+        to { transform: translate(-30px, -40px); }
+    }
+
+    /* Page container */
+    .container {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 40px 20px 120px;
+        text-align: center;
+    }
+
+    /* Title (updated color to purple #4f46e5) */
+    h1 {
+        font-size: 38px;
+        margin-bottom: 10px;
+        font-weight: 700;
+        color: #4f46e5;
+    }
+
+    .subtitle {
+        font-size: 16px;
+        opacity: 0.7;
+        margin-bottom: 50px;
+    }
+
+    /* Horizontal button group */
+    #menu {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin: 0 auto 40px auto;
+        position: relative;
+        z-index: 20;
+    }
+
+    /* Buttons with new border */
+    #menu button {
+        padding: 14px 26px;
+        font-size: 15px;
+        border-radius: 30px;
+        cursor: pointer;
+        background: white;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        transition: 0.25s ease;
+        position: relative;
+        overflow: hidden;
+
+        /* NEW: border added */
+        border: 2px solid #4f46e5;
+        color: #4f46e5;
+        font-weight: 500;
+    }
+
+    #menu button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+    }
+
+    #menu button.active {
+        background: #4f46e5;
+        color: white;
+        box-shadow: 0 6px 14px rgba(79,70,229,0.4);
+    }
+
+    /* Ripple effect */
+    #menu button .ripple {
+        position: absolute;
+        border-radius: 50%;
+        transform: scale(0);
+        background: rgba(255,255,255,0.7);
+        animation: rippleAnim 0.6s linear;
+    }
+    @keyframes rippleAnim {
+        to { transform: scale(4); opacity: 0; }
+    }
+
+    /* Overview box */
+    .overview-box {
+        background: white;
+        border-radius: 16px;
+        padding: 35px;
+        margin: 20px auto 40px;
+        box-shadow: 0 5px 16px rgba(0,0,0,0.08);
+        text-align: left;
+        line-height: 1.6;
+    }
+
+    .overview-box h2 {
+        margin-top: 0;
+        margin-bottom: 12px;
+        font-size: 22px;
+        color: #4f46e5;
+        font-weight: 600;
+    }
+
+    /* iframe container */
+    #viewer {
+        width: 100%;
+        height: 760px;
+        border: none;
+        border-radius: 12px;
+        display: none;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+        background: white;
+    }
+
+    /* Return home button */
+    #homeBtn {
+        display: none;
+        margin: 20px auto 40px;
+        padding: 10px 24px;
+        border-radius: 24px;
+        border: none;
+        background: #4f46e5;
+        color: white;
+        cursor: pointer;
+        font-size: 14px;
+        transition: 0.25s ease;
+    }
+    #homeBtn:hover {
+        background: #3730a3;
+    }
+
+    /* Back to top button */
+    #topBtn {
+        position: fixed;
+        bottom: 26px;
+        right: 26px;
+        width: 48px;
+        height: 48px;
+        background: #4f46e5;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        font-size: 22px;
+        cursor: pointer;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+        transition: 0.25s;
+    }
+    #topBtn:hover {
+        transform: translateY(-4px);
+    }
+
+</style>
+</head>
+<body>
+
+<div class="floating-bg"></div>
+
+<div class="container">
+
+    <h1>Interactive Data Visualization · Integrated Assignments</h1>
+    <p class="subtitle">© 2025 · All Assignments Integrated</p>
+
+    <!-- Button group -->
+    <div id="menu">
+        <button onclick="openAssignment(1)">Assignment 1</button>
+        <button onclick="openAssignment(2)">Assignment 2</button>
+        <button onclick="openAssignment(3)">Assignment 3</button>
+        <button onclick="openAssignment(4)">Assignment 4</button>
+    </div>
+
+    <!-- Overview -->
+    <div class="overview-box" id="overview">
+        <h2>Overview</h2>
+        <p>
+        This page integrates the work completed across Assignments 1–4 for the Interactive Data Visualization module. 
+        Each assignment is embedded as an independent interactive section while maintaining a cohesive visual theme and consistent user experience.
+        </p>
+        <p>
+        To merge the four assignments, I unified the layout, navigation structure, and visual styling, while isolating each assignment’s 
+        original HTML and JavaScript using iframes to prevent CSS or script conflicts. Subtle animations, a centralized menu, and smooth 
+        transitions were added to enhance usability and coherence.
+        </p>
+        <p>
+        The main challenges during integration included resolving layout inconsistencies, managing different viewport assumptions, 
+        and ensuring that D3-based interactions behaved correctly within a unified framework. Among all components, Assignment 3 was 
+        the most difficult to integrate because its transitions and scaling logic depended heavily on a standalone SVG structure and 
+        specific DOM hierarchy. Encapsulating it without breaking its interactions required careful handling.
+        </p>
+    </div>
+
+    <iframe id="viewer"></iframe>
+    <button id="homeBtn" onclick="goHome()">Return to Home</button>
+
+</div>
+
+<div id="topBtn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑</div>
+
+<script>
+    const menuButtons = document.querySelectorAll("#menu button");
+    const viewer = document.getElementById("viewer");
+    const overview = document.getElementById("overview");
+    const homeBtn = document.getElementById("homeBtn");
+
+    function openAssignment(num) {
+        event.target.classList.add("active");
+        let ripple = document.createElement("span");
+        ripple.classList.add("ripple");
+        ripple.style.left = event.offsetX + "px";
+        ripple.style.top = event.offsetY + "px";
+        event.target.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+
+        menuButtons.forEach(btn => btn.classList.remove("active"));
+        event.target.classList.add("active");
+
+        const links = {
+            1: "https://xia126.github.io/IDV-assignment1/",
+            2: "https://xia126.github.io/IDV-assignment2/",
+            3: "https://xia126.github.io/IDV-assignment3/",
+            4: "https://xia126.github.io/assignment4/"
+        };
+
+        viewer.src = links[num];
+        viewer.style.display = "block";
+        homeBtn.style.display = "inline-block";
+
+        overview.style.display = "none";
+        document.getElementById("menu").style.display = "none";
+    }
+
+    function goHome() {
+        viewer.style.display = "none";
+        homeBtn.style.display = "none";
+        overview.style.display = "block";
+        document.getElementById("menu").style.display = "flex";
+        menuButtons.forEach(btn => btn.classList.remove("active"));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+</script>
+
+</body>
+</html>
